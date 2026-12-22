@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f4066">
 <title>315公考打卡 · 2027广东事业单位统考</title>
 <style>
   :root{
-    --red:#c0392b; --red-dark:#96281b; --bg:#f5f3f0; --card:#ffffff;
-    --ink:#2c2c2c; --muted:#8a8a8a; --line:#e8e4df; --ok:#2e8b57; --warn:#e67e22;
+    --red:#2f5d8a; --red-dark:#1f4066; --bg:#eef3f8; --card:#ffffff;
+    --ink:#22303c; --muted:#7c8794; --line:#d9e3ed; --ok:#2e8b57; --warn:#c07c12;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh;}
@@ -36,23 +37,23 @@
   .daynav input[type=date]{border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-size:14px;}
   .day-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
   .day-head .date{font-size:22px; font-weight:800;}
-  .badge{font-size:12px; padding:2px 10px; border-radius:20px; background:#fdecea; color:var(--red); border:1px solid #f5c6c0;}
+  .badge{font-size:12px; padding:2px 10px; border-radius:20px; background:#e7f0f9; color:var(--red); border:1px solid #bdd3e5;}
   .badge.stage2{background:#fef5e7; color:#b9770e; border-color:#f8dcab;}
   .badge.stage3{background:#eafaf1; color:#1e8449; border-color:#bfe8d2;}
   .badge.stage4{background:#ebf5fb; color:#2471a3; border-color:#c3ddf1;}
   .badge.stage5{background:#f4ecf7; color:#7d3c98; border-color:#e0cbe8;}
-  .badge.exam{background:#2c2c2c; color:#ffd54d; border-color:#2c2c2c;}
-  .focus{margin-top:8px; background:#fff8e6; border:1px dashed #e6c86e; border-radius:8px; padding:8px 12px; font-size:14px;}
+  .badge.exam{background:#22303c; color:#ffd54d; border-color:#22303c;}
+  .focus{margin-top:8px; background:#f0f6fb; border:1px dashed #b9d0e2; border-radius:8px; padding:8px 12px; font-size:14px;}
   .focus b{color:var(--warn);}
   .grp{margin-top:14px;}
   .grp h3{font-size:15px; color:var(--red); margin-bottom:8px; display:flex; align-items:center; gap:8px;}
   .grp h3 .cnt{font-size:12px; color:var(--muted); font-weight:400;}
   .task{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; cursor:pointer; background:#fff; font-size:14px; line-height:1.75; letter-spacing:.2px;}
-  .task:hover{border-color:#d9b3ac;}
+  .task:hover{border-color:#b5cadd;}
   .task input{margin-top:4px; width:18px; height:18px; flex:0 0 18px; accent-color:var(--red); cursor:pointer; flex-shrink:0;}
   .task span{font-size:14px; line-height:1.55;}
   .task.done span{text-decoration:line-through; color:var(--muted);}
-  .task.done{background:#f7f9f7;}
+  .task.done{background:#f2f7fb;}
   /* ---- 自定义任务 ---- */
   .cu-row{display:flex; gap:6px; align-items:stretch;}
   .cu-row .task{flex:1;}
@@ -68,12 +69,12 @@
   .daydone .ring b{color:var(--ok); font-size:18px;}
   .note-area{width:100%; min-height:64px; border:1px solid var(--line); border-radius:8px; padding:10px; font-size:13px; font-family:inherit; resize:vertical; margin-top:6px;}
   .note-label{font-size:13px; color:var(--muted); margin-top:12px;}
-  .coach-box{display:none; margin-top:12px; padding:12px 14px; border-radius:10px; background:#f4f8ff; border:1px solid #d6e4ff;}
+  .coach-box{display:none; margin-top:12px; padding:12px 14px; border-radius:10px; background:#f1f6fb; border:1px solid #c7d9ea;}
   .coach-box.on{display:block;}
-  .coach-head{font-size:13px; font-weight:700; color:#2b5fb3; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .coach-head{font-size:13px; font-weight:700; color:#2f5d8a; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;}
   .coach-body{font-size:13px; line-height:1.75; color:#333; white-space:pre-wrap;}
-  .coach-btn{font-size:12px; padding:4px 10px; border-radius:6px; border:1px solid #2b5fb3; background:#fff; color:#2b5fb3; cursor:pointer; white-space:nowrap;}
-  .coach-btn:hover{background:#2b5fb3; color:#fff;}
+  .coach-btn{font-size:12px; padding:4px 10px; border-radius:6px; border:1px solid #2f5d8a; background:#fff; color:#2f5d8a; cursor:pointer; white-space:nowrap;}
+  .coach-btn:hover{background:#2f5d8a; color:#fff;}
   .hint{font-size:12px; color:var(--muted); margin-top:10px; line-height:1.6;}
   /* ---- 倒计时 ---- */
   .cd-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px;}
@@ -87,24 +88,24 @@
   .cd-hms{font-size:18px; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:1px;}
   .cd-note{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5;}
   .cd-ops{position:absolute; top:10px; right:10px; display:flex; gap:6px;}
-  .cd-ops button{border:none; background:#f2efec; border-radius:6px; font-size:12px; padding:3px 9px; cursor:pointer; color:#555;}
-  .cd-ops button:hover{background:#e4ded8;}
+  .cd-ops button{border:none; background:#edf2f7; border-radius:6px; font-size:12px; padding:3px 9px; cursor:pointer; color:#4a5a6a;}
+  .cd-ops button:hover{background:#dee6ef;}
   .cd-form{margin-top:10px; display:flex; flex-direction:column; gap:8px;}
   .cd-form input{border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:13px;}
   .btn{border:none; border-radius:8px; padding:9px 18px; font-size:14px; cursor:pointer;}
   .btn-primary{background:var(--red); color:#fff;} .btn-primary:hover{background:var(--red-dark);}
-  .btn-ghost{background:#f2efec; color:#444;} .btn-ghost:hover{background:#e4ded8;}
-  .notice{background:#fff8e6; border:1px solid #ecd9a0; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; margin-bottom:14px;}
+  .btn-ghost{background:#edf2f7; color:#3d4b59;} .btn-ghost:hover{background:#dee6ef;}
+  .notice{background:#f0f6fb; border:1px solid #c1d6e6; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; margin-bottom:14px;}
   .notice b{color:var(--warn);}
   /* ---- 总表 ---- */
   .filters{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;}
   .filters button{border:1px solid var(--line); background:#fff; border-radius:20px; padding:5px 14px; font-size:13px; cursor:pointer;}
   .filters button.on{background:var(--red); border-color:var(--red); color:#fff;}
   table.ov{width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; font-size:13px;}
-  table.ov th{background:#f2efec; text-align:left; padding:9px 10px; font-size:13px; white-space:nowrap;}
+  table.ov th{background:#edf2f7; text-align:left; padding:9px 10px; font-size:13px; white-space:nowrap;}
   table.ov td{border-top:1px solid var(--line); padding:8px 10px; vertical-align:top; line-height:1.55;}
-  table.ov tr.row{cursor:pointer;} table.ov tr.row:hover td{background:#fdf6f4;}
-  .dot{display:inline-block; width:10px; height:10px; border-radius:50%; background:#ddd;}
+  table.ov tr.row{cursor:pointer;} table.ov tr.row:hover td{background:#f1f6fb;}
+  .dot{display:inline-block; width:10px; height:10px; border-radius:50%; background:#cbd5df;}
   .dot.part{background:var(--warn);} .dot.full{background:var(--ok);}
   /* ---- 设置 ---- */
   textarea.json{width:100%; min-height:260px; font-family:Consolas,monospace; font-size:12px; border:1px solid var(--line); border-radius:8px; padding:10px; line-height:1.5;}
@@ -112,16 +113,16 @@
   .msg{font-size:13px; margin-top:8px; min-height:18px;}
   .msg.ok{color:var(--ok);} .msg.err{color:var(--red);}
   /* ---- 番茄钟 ---- */
-  .timer-card{display:flex; align-items:center; gap:18px; flex-wrap:wrap; background:linear-gradient(135deg,#3b3b3b,#1f1f1f); color:#fff; border:none;}
+  .timer-card{display:flex; align-items:center; gap:18px; flex-wrap:wrap; background:linear-gradient(135deg,#263c55,#152536); color:#fff; border:none;}
   .tm-display{font-size:40px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:2px; min-width:170px; line-height:1.1;}
   .tm-display.run{color:#ffd54d;}
   .tm-modes{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
-  .tm-modes button{border:1px solid rgba(255,255,255,.35); background:none; color:#ddd; border-radius:20px; padding:4px 12px; font-size:12px; cursor:pointer;}
+  .tm-modes button{border:1px solid rgba(255,255,255,.35); background:none; color:#cbd5df; border-radius:20px; padding:4px 12px; font-size:12px; cursor:pointer;}
   .tm-modes button.on{background:#ffd54d; color:#333; border-color:#ffd54d; font-weight:700;}
   .tm-ops{display:flex; gap:8px; flex-wrap:wrap;}
   .tm-ops button{border:none; border-radius:8px; padding:10px 20px; font-size:14px; cursor:pointer; background:rgba(255,255,255,.18); color:#fff;}
   .tm-ops button.primary{background:var(--red); color:#fff;}
-  .tm-stats{margin-left:auto; font-size:13px; color:#ccc; text-align:right;}
+  .tm-stats{margin-left:auto; font-size:13px; color:#b8c7d4; text-align:right;}
   .tm-stats b{color:#ffd54d; font-size:17px; font-variant-numeric:tabular-nums;}
   /* ---- 正确率记录 ---- */
   .acc-table{width:100%; border-collapse:collapse; margin-top:8px; font-size:13px;}
@@ -139,20 +140,20 @@
   .scard .k{font-size:12px; color:var(--muted); margin-top:2px;}
   .bar-row{display:flex; align-items:center; gap:10px; margin:11px 0;}
   .bar-row .lbl{width:88px; font-size:13px; text-align:right; flex-shrink:0;}
-  .bar-row .track{flex:1; height:22px; background:#efece8; border-radius:6px; position:relative;}
+  .bar-row .track{flex:1; height:22px; background:#e8eef4; border-radius:6px; position:relative;}
   .bar-row .fill{height:100%; border-radius:6px; background:var(--red); min-width:2px; transition:width .3s;}
   .bar-row .fill.hit{background:var(--ok);}
   .bar-row .val{width:48px; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;}
-  .bar-row .goal{position:absolute; top:-4px; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:10px solid #555; transform:translateX(-6px);}
+  .bar-row .goal{position:absolute; top:-4px; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:10px solid #4a5a6a; transform:translateX(-6px);}
   .heat{display:flex; flex-wrap:wrap; gap:4px; margin-top:8px;}
-  .heat .cell{width:27px; height:27px; border-radius:5px; background:#e8e4df; color:#999; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:10px; border:2px solid transparent;}
-  .heat .cell.part{background:#f5cba7; color:#935116;}
+  .heat .cell{width:27px; height:27px; border-radius:5px; background:#d9e3ed; color:#8a9aa8; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:10px; border:2px solid transparent;}
+  .heat .cell.part{background:#c5dbed; color:#2b5578;}
   .heat .cell.full{background:#82c99a; color:#145a32;}
   .heat .cell.today{border-color:var(--red);}
   .chart-days{display:flex; align-items:flex-end; gap:3px; height:130px; margin-top:10px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:2px; max-width:640px;}
-  .chart-days .col{width:16px; background:#d9a08c; border-radius:3px 3px 0 0; min-height:2px; cursor:pointer;}
-  .chart-days .col.zero{background:#efece8;}
-  .streak-banner{background:#fdecea; border:1px solid #f5c6c0; border-radius:10px; padding:10px 14px; font-size:13px; line-height:1.7; margin-bottom:14px; display:none;}
+  .chart-days .col{width:16px; background:#8fb1c8; border-radius:3px 3px 0 0; min-height:2px; cursor:pointer;}
+  .chart-days .col.zero{background:#e8eef4;}
+  .streak-banner{background:#e7f0f9; border:1px solid #bdd3e5; border-radius:10px; padding:10px 14px; font-size:13px; line-height:1.7; margin-bottom:14px; display:none;}
   .streak-banner b{color:var(--red);}
   footer{text-align:center; font-size:12px; color:var(--muted); padding:20px;}
   @media (max-width:600px){ .cd-big{font-size:32px;} main{padding:12px 8px 50px;} }
@@ -893,8 +894,8 @@ document.getElementById("accRange").onchange=renderStats;
   }
   function showLoading(msg){
     document.body.insertAdjacentHTML('afterbegin',
-      '<div id="bootMask" style="position:fixed;inset:0;background:#f5f3f0;z-index:9998;'+
-      'display:flex;align-items:center;justify-content:center;font-size:15px;color:#666;'+
+      '<div id="bootMask" style="position:fixed;inset:0;background:#eef3f8;z-index:9998;'+
+      'display:flex;align-items:center;justify-content:center;font-size:15px;color:#5f6e7c;'+
       'font-family:system-ui,-apple-system,\"Microsoft YaHei\",sans-serif">'+msg+'</div>');
   }
   function hideLoading(){
